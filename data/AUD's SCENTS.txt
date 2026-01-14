@@ -1,0 +1,74 @@
+AUD's SCENTS
+"Fragrance that defines you"
+It is a scents and perfumes shop in Pakistan managed by a team of 3, 18 year olds (dont mention this line)
+audsscent@gmail.com
++923284459326
++923284024573
+audsscents.xyz
+audsscents.vercel.app
+Similar to: jazeerascents.com
+- Screenshots added as attachment
+
+Endpoints:
+> /
+The main site, giving a descrtiption of all things, and has a category selection of men, women or unisex.
+Must have a list of featured items, best selling items and top rated items.
+A link to privacy policy, track your order and refund policy page. Must link to facebook, Instagram and WhatsApp numbers too. Must add a why choose us thing.
+> /shop
+The main site having three items show per category, and a browse more option to open that category's items.
+> /shop/men
+Shop men's perfumes
+> /shop/women
+Shop female scents
+> /shop/unisex
+Shop sex-common perfumes
+> /item/:id
+View a specific item, checkout and purchase, add to cart, or add or view reviews
+> /checkout/:id
+Purchase an item
+> /cart
+View my cart (items are saved to local storage for now, and we use ip as an auth)
+> /ordered
+Viewed after a successful purchase
+> /error
+Views any error
+> /privacy-policy
+Privacy policy
+> /refund-policy
+Leave basic template for now
+> /status/:orderId
+View the current status of an order
+> /about
+An about page
+> /contact
+A contact page
+> /api/v1/items?filter
+Gives list of items by male, female or unisex filter
+> POST /api/v1/checkout
+body:{itemId, visiblePrice, visibleDiscount, phone, address, address2, name, timestamp}
+Checkout api
+> /api/v1/add --HasBearerAuth
+Add an item to the items list
+> /api/v1/login
+The login api for the admin, powered by firebase auth, gives a token for bearer auth back
+> /admin/add
+Add a new item
+> /admin/orders
+View active orders
+
+Data structure and backend
+This app is managed using firebase "firestore" (not realtime) database using a serviceAccountKey.json
+Collections:
+> items #documentId: itemId
+# fields:
+>> item { id, name, description (we use markdown), price (PKR), images: [] (array of urls), shippingFee, total, category (men, women or unisex), rating: { rates (how many people rated), net (rating in a float) } currentDiscount, stockAmount, sold, reserved, reviews: [{ timestamp, comment }] }
+> orders #documentId: orderId
+# fields:
+>> order { orderId, item[ {id, count, price (price at the time of purchase), discount (at the time of purchase)} ], timestamp, wasSuccessful, statusDates { timeOfPurchase, timeOfShipping, timeOfDelivery }, status (processng, shipped, delivered), identity: { firstName, lastName, address1, address2, email, phone } }
+> feature #documentId: main (only one)
+# fields:
+>> main { featureImages: [] (shown on main page other wise not), featuredItems, bestSellingItems, phone, instagram, facebook }
+
+An admin can login to the admin page, add items with details and stock amount, edit all parameters, add screenshots which will be saved at imgbb.co, and add youtube video urls, and view orders, change order statuses at the same time. An admin can do a bulk price multiplication operation which will multiply all the prices to a number, and the admin can do a bulk discount operation which will set the discount of all items. Ids are automatically set. (6 number itegers)
+End users can come to the shop, purchase items, those purchases are added to the order list. A purchase's status is set by the admin, users are asked to review after purchase. On the main page, view a list of featured items (the item component renders an item image, item title, item price, cut item price and -XX% off thing if discount is available, and then it can be clicked to view), then any item can be clicked to view item page. An item page has an item desctiption title and images at the top. It displays item price
+Cash is done on delivery, devivery is done by hand or using a leopards shipping service.
